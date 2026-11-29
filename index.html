@@ -798,18 +798,243 @@
       overflow: hidden;
     }
 
-    .collab-box::after {
-      content: "";
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      right: -100px;
-      top: -130px;
-      box-shadow: 0 0 0 35px var(--surface), 0 0 0 36px var(--border);
-      pointer-events: none;
-    }
+/* =========================================
+   RESPONSIVE REFINEMENTS
+========================================= */
+
+@media (max-width: 720px) {
+
+  /* General layout */
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .section {
+    padding: 65px 0;
+  }
+
+  .section-heading {
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(28px, 7vw, 36px);
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 125px 0 65px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 11vw, 60px);
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-meta {
+    gap: 20px;
+    margin-top: 35px;
+  }
+
+  .network-wrap {
+    max-width: 340px;
+    margin-top: 10px;
+  }
+
+  .network-label {
+    font-size: 8px;
+    padding: 5px 7px;
+  }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-side {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .about-side .big-number {
+    font-size: 48px;
+  }
+
+  .about-content h3 {
+    font-size: 21px;
+  }
+
+  /* Research and projects */
+  .research-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .research-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .project-card {
+    min-height: 300px;
+    padding: 23px;
+  }
+
+  .project-card h3 {
+    font-size: 21px;
+  }
+
+  .project-stack {
+    gap: 7px;
+  }
+
+  /* Skills */
+  .skills-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Education */
+  .education-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 23px 0;
+  }
+
+  .education-result {
+    grid-column: auto;
+    justify-self: start;
+    margin-top: 5px;
+  }
+
+  .education-info h3 {
+    font-size: 17px;
+  }
+
+  /* Collaboration */
+  .collab-box {
+    grid-template-columns: 1fr;
+    padding: clamp(22px, 6vw, 32px);
+    gap: 24px;
+  }
+
+  .collab-box h2 {
+    font-size: clamp(26px, 7vw, 36px);
+    max-width: 100%;
+  }
+
+  .collab-box p {
+    font-size: 13px;
+  }
+
+  .collab-action {
+    justify-self: start;
+    position: relative;
+    z-index: 2;
+  }
+
+  .collab-box::after {
+    width: 180px;
+    height: 180px;
+    right: -105px;
+    top: -90px;
+    box-shadow:
+      0 0 0 20px var(--surface),
+      0 0 0 21px var(--border);
+  }
+
+  /* Contact */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-intro h2 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .contact-intro p {
+    font-size: 13px;
+  }
+
+  .contact-link {
+    padding: 15px 0;
+  }
+
+  .contact-link span:last-child {
+    font-size: 9px;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+
+/* Smaller phones */
+
+@media (max-width: 380px) {
+
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .section {
+    padding: 55px 0;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-meta {
+    gap: 15px;
+  }
+
+  .collab-box {
+    padding: 20px;
+  }
+
+  .collab-box h2 {
+    font-size: 27px;
+  }
+
+  .btn {
+    padding: 11px 15px;
+    font-size: 11px;
+  }
+
+  .contact-intro h2 {
+    font-size: 32px;
+  }
+}
+
+
+/* Prevent horizontal overflow */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
     .collab-box h2 {
       font-family: "Space Grotesk", sans-serif;
@@ -1121,6 +1346,471 @@
         transform: none;
       }
     }
+	
+	
+/* ==========================================
+   RESPONSIVE IMPROVEMENTS
+   
+========================================== */
+
+/* Prevent horizontal overflow */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+
+  .container {
+    width: min(100% - 40px, 720px);
+  }
+
+  /* Compact tablet navigation */
+  .nav-inner {
+    height: 70px;
+  }
+
+  .nav-right {
+    gap: 14px;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  /* Hero becomes less cramped */
+  .hero {
+    min-height: auto;
+    padding: 145px 0 85px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 25px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 6vw, 60px);
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-meta {
+    gap: 18px;
+  }
+
+  .network-wrap {
+    max-width: 390px;
+  }
+
+  /* About section */
+  .about-grid {
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: 35px;
+  }
+
+  /* Collaboration */
+  .collab-box {
+    padding: 38px;
+    gap: 25px;
+  }
+
+  /* Education */
+  .education-item {
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .education-result {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+
+/* PHONES */
+@media (max-width: 720px) {
+
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .section {
+    padding: 76px 0;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 32px;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  /* Navigation */
+  .nav-inner {
+    height: 66px;
+  }
+
+  .nav-links {
+    top: 66px;
+    padding: 22px 24px 26px;
+    gap: 18px;
+  }
+
+  .nav-controls {
+    gap: 9px;
+  }
+
+  .theme-toggle,
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: auto;
+    padding: 125px 0 65px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .hero-content {
+    min-width: 0;
+  }
+
+  .hero-status {
+    font-size: 9px;
+    padding: 7px 10px;
+    margin-bottom: 23px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 11vw, 60px);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 25px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 11px 14px;
+    font-size: 11px;
+  }
+
+  .hero-meta {
+    margin-top: 35px;
+    gap: 20px 25px;
+  }
+
+  .meta-item {
+    min-width: 105px;
+  }
+
+  .meta-item span:last-child {
+    font-size: 11px;
+  }
+
+  /* Network illustration */
+  .network-wrap {
+    width: min(100%, 340px);
+    max-width: 340px;
+    margin: 12px auto 0;
+  }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .about-side {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .about-side .big-number {
+    font-size: 52px;
+    flex-shrink: 0;
+  }
+
+  .about-content h3 {
+    font-size: 22px;
+  }
+
+  .about-content p {
+    font-size: 13px;
+  }
+
+  .about-tags {
+    gap: 7px;
+  }
+
+  .tag {
+    font-size: 9px;
+  }
+
+  /* Research and projects */
+  .research-grid,
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .research-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .research-index {
+    margin-bottom: 20px;
+  }
+
+  .project-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .project-top {
+    gap: 10px;
+    margin-bottom: 23px;
+  }
+
+  .project-number {
+    font-size: 10px;
+  }
+
+  .project-type {
+    font-size: 8px;
+    text-align: right;
+  }
+
+  .project-card h3 {
+    font-size: 22px;
+  }
+
+  .project-card p {
+    font-size: 13px;
+  }
+
+  .project-stack {
+    margin-top: 18px;
+    margin-bottom: 20px;
+  }
+
+  .project-stack span {
+    font-size: 9px;
+  }
+
+  /* Skills */
+  .skills-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .skill-group {
+    padding: 21px 0;
+  }
+
+  .skill-list {
+    gap: 7px;
+  }
+
+  .skill-list span {
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+
+  /* Education */
+  .education-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 23px 0;
+  }
+
+  .education-year {
+    font-size: 10px;
+  }
+
+  .education-info h3 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .education-info p {
+    font-size: 11px;
+  }
+
+  .education-result {
+    grid-column: auto;
+    justify-self: start;
+    font-size: 9px;
+  }
+
+  /* Collaboration */
+  .collab-box {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 23px;
+    gap: 25px;
+  }
+
+  .collab-box h2 {
+    font-size: clamp(27px, 7vw, 36px);
+  }
+
+  .collab-box p {
+    font-size: 12px;
+  }
+
+  .collab-action {
+    justify-self: start;
+  }
+
+  /* Contact */
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .contact-intro h2 {
+    font-size: 36px;
+  }
+
+  .contact-intro p {
+    font-size: 13px;
+  }
+
+  .contact-link {
+    gap: 15px;
+  }
+
+  .contact-link span:first-child {
+    font-size: 12px;
+  }
+
+  .contact-link span:last-child {
+    font-size: 9px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
+
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero-status {
+    font-size: 8px;
+  }
+
+  .hero-meta {
+    gap: 17px;
+  }
+
+  .meta-item {
+    min-width: 95px;
+  }
+
+  .hero-actions .btn {
+    padding: 10px 11px;
+    font-size: 10px;
+  }
+
+  .about-content h3 {
+    font-size: 20px;
+  }
+
+  .project-card,
+  .research-card {
+    padding: 20px;
+  }
+
+  .collab-box {
+    padding: 24px 18px;
+  }
+
+  .contact-intro h2 {
+    font-size: 33px;
+  }
+}
+
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+
+  .network-float {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
   </style>
 </head>
 
